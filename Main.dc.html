@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data Ops overview</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="c6428426-a677-4d32-b929-8caacbaed5e8" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#F6F6F4}
+a{color:#1F4583}a:hover{color:#173466}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th,.t td{text-align:left;padding:10px 10px;border-bottom:1px solid #ECECEA;vertical-align:top}
+.t thead th{font-weight:500;color:#5F6672;font-size:12px;background:#FAFAF9}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17191C; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F6F4">
+
+<nav aria-label="Main" style="flex: 1 1 200px; max-width: 232px; box-sizing: border-box; padding: 20px 14px; background: #EFEFEC; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<div style="font-weight: 600; font-size: 16px; padding: 4px 10px 16px">Genesis · Ops</div>
+<div style="font-size: 12px; color: #5F6672; padding: 8px 10px 4px">Requests</div>
+<a href="#" style="padding: 9px 10px; border-radius: 8px; background: #FFFFFF; color: #17191C; text-decoration: none; font-weight: 500">Overview</a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">My requests</a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">All requests</a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">Projects</a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">Triage</a>
+<div style="font-size: 12px; color: #5F6672; padding: 14px 10px 4px">Data Ops</div>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none; display: flex; justify-content: space-between">Work queue <span style="background: #E2E3E0; border-radius: 10px; padding: 0 8px; font-size: 12px">6</span></a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">Operators</a>
+<a href="#" style="padding: 9px 10px; color: #3F4652; text-decoration: none">Collections</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; margin-right: auto">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Overview</h1>
+<div style="font-size: 13px; color: #5F6672">Where Data Ops requests stand · Updated 3:39 PM</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5F6672">Project<select style="height: 34px; border: 1px solid #D9DAD6; border-radius: 8px; background: #FFFFFF; padding: 0 8px; min-width: 110px"><option>All</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5F6672">Customer<select style="height: 34px; border: 1px solid #D9DAD6; border-radius: 8px; background: #FFFFFF; padding: 0 8px; min-width: 110px"><option>All</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5F6672">Operator<select style="height: 34px; border: 1px solid #D9DAD6; border-radius: 8px; background: #FFFFFF; padding: 0 8px; min-width: 110px"><option>All</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5F6672">Type<select style="height: 34px; border: 1px solid #D9DAD6; border-radius: 8px; background: #FFFFFF; padding: 0 8px; min-width: 110px"><option>All</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5F6672">Go to<input placeholder="REQ-…" style="height: 34px; box-sizing: border-box; border: 1px solid #D9DAD6; border-radius: 8px; background: #FFFFFF; padding: 0 10px; width: 120px; font: inherit; font-family: 'JetBrains Mono', monospace"></label>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5F6672">Open</span><span style="font-size: 30px; font-weight: 600; line-height: 1.1">6</span><span style="font-size: 12px; color: #5F6672">2 queued · 4 in progress · 0 triage</span></a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #F3B8B2; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5F6672">Overdue</span><span style="font-size: 30px; font-weight: 600; line-height: 1.1; color: #B42318">3</span><span style="font-size: 12px; color: #B42318">2 not started · worst 2d</span></a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #F5D39A; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5F6672">Due today</span><span style="font-size: 30px; font-weight: 600; line-height: 1.1; color: #93370D">2</span><span style="font-size: 12px; color: #5F6672">REQ-380, REQ-381</span></a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5F6672">On-time rate, 14d</span><span style="font-size: 30px; font-weight: 600; line-height: 1.1">[e.g. 78%]</span><span style="font-size: 12px; color: #5F6672">▼ 6 pts vs prior 14d</span></a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5F6672">Closed vs filed, 14d</span><span style="font-size: 30px; font-weight: 600; line-height: 1.1">17 / 23</span><span style="font-size: 12px; color: #5F6672">Backlog grew by 6</span></a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px">
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2F5DA8"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Data collection</span><span style="font-size: 12px; color: #B42318; font-weight: 500">[2] overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E3F4EA; color: #1E6B3E; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">1</span></span></div>
+</a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #6E56CF"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Evaluation</span><span style="font-size: 12px; color: #6B717B">0 overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">0</span></span></div>
+</a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4FB59A"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Data annotation</span><span style="font-size: 12px; color: #6B717B">0 overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">0</span></span></div>
+</a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E07A2E"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Software testing</span><span style="font-size: 12px; color: #6B717B">0 overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">0</span></span></div>
+</a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F2C14E"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Demo</span><span style="font-size: 12px; color: #6B717B">0 overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">0</span></span></div>
+</a>
+<a href="#" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #AEB6C0"></span><span style="font-size: 14px; font-weight: 500; margin-right: auto">Maintenance</span><span style="font-size: 12px; color: #6B717B">0 overdue</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px"><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Blocked</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Queued</span><span style="font-weight: 600">1</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>In progress</span><span style="font-weight: 600">0</span></span><span style="display: flex; justify-content: space-between; gap: 6px; background: #F4F4F2; color: #6B717B; border-radius: 6px; padding: 3px 8px; font-size: 12px"><span>Delivered 14d</span><span style="font-weight: 600">0</span></span></div>
+</a>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">By project</h2>
+<span style="font-size: 12px; color: #5F6672">Active requests by type, with progress toward count targets [e.g. targets]</span>
+<span style="margin-left: auto; font-size: 13px; color: #5F6672">12 active</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #5F6672"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #2F5DA8"></span>Data collection</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #6E56CF"></span>Evaluation</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #4FB59A"></span>Data annotation</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #E07A2E"></span>Software testing</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #F2C14E"></span>Demo</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #AEB6C0"></span>Maintenance</span></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid #ECECEA">
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Twin Factory</span>
+<div style="height: 12px; background: #F1F1EF; border-radius: 6px"><div style="display: flex; gap: 2px; width: 100.0%; height: 100%; border-radius: 6px; overflow: hidden"><div style="flex: 2; background: #2F5DA8"></div><div style="flex: 3; background: #4FB59A"></div><div style="flex: 1; background: #F2C14E"></div><div style="flex: 1; background: #AEB6C0"></div></div></div>
+<span style="font-size: 14px; font-weight: 600">7 <span style="font-size: 12px; font-weight: 400; color: #5F6672">active</span></span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center; padding-left: 16px; font-size: 13px">
+<span style="color: #3F4652">Box forming</span>
+<div style="height: 6px; background: #EEF0F3; border-radius: 3px; overflow: hidden"><div style="width: 20%; height: 100%; background: #B54708"></div></div>
+<span style="color: #93370D">Feasibility · gates production</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid #ECECEA">
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">1K1K</span>
+<div style="height: 12px; background: #F1F1EF; border-radius: 6px"><div style="display: flex; gap: 2px; width: 42.9%; height: 100%; border-radius: 6px; overflow: hidden"><div style="flex: 2; background: #2F5DA8"></div><div style="flex: 1; background: #AEB6C0"></div></div></div>
+<span style="font-size: 14px; font-weight: 600">3 <span style="font-size: 12px; font-weight: 400; color: #5F6672">active</span></span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center; padding-left: 16px; font-size: 13px">
+<span style="color: #3F4652">Glove</span>
+<div style="height: 6px; background: #EEF0F3; border-radius: 3px; overflow: hidden"><div style="width: 64%; height: 100%; background: #2F5DA8"></div></div>
+<span style="color: #3F4652">640 / 1,000 · QA 82%</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center; padding-left: 16px; font-size: 13px">
+<span style="color: #3F4652">Teleop</span>
+<div style="height: 6px; background: #EEF0F3; border-radius: 3px; overflow: hidden"><div style="width: 91%; height: 100%; background: #2F5DA8"></div></div>
+<span style="color: #3F4652">910 / 1,000 · QA 88%</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid #ECECEA">
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Real Eval: Canonical</span>
+<div style="height: 12px; background: #F1F1EF; border-radius: 6px"><div style="display: flex; gap: 2px; width: 14.3%; height: 100%; border-radius: 6px; overflow: hidden"><div style="flex: 1; background: #6E56CF"></div></div></div>
+<span style="font-size: 14px; font-weight: 600">1 <span style="font-size: 12px; font-weight: 400; color: #5F6672">active</span></span>
+</div>
+<div style="padding-left: 16px; font-size: 12px; color: #6B717B">No count target</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid #ECECEA">
+<div style="display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(150px, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Real Eval: Exploratory</span>
+<div style="height: 12px; background: #F1F1EF; border-radius: 6px"><div style="display: flex; gap: 2px; width: 14.3%; height: 100%; border-radius: 6px; overflow: hidden"><div style="flex: 1; background: #E07A2E"></div></div></div>
+<span style="font-size: 14px; font-weight: 600">1 <span style="font-size: 12px; font-weight: 400; color: #5F6672">active</span></span>
+</div>
+<div style="padding-left: 16px; font-size: 12px; color: #6B717B">No count target</div>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section id="needs" style="flex: 2 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Needs attention</h2>
+<span style="font-size: 12px; color: #5F6672">Due today and at risk · top 3 · overdue items are on the right</span>
+<a href="#" style="margin-left: auto; font-size: 13px">View all</a>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 640px">
+<thead><tr>
+<th scope="col" style="width: 10%">ID</th>
+<th scope="col" style="width: 34%">Request</th>
+<th scope="col" style="width: 22%">Status</th>
+<th scope="col" style="width: 14%">Owner</th>
+<th scope="col" style="width: 20%">Blocker / next step</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="font-weight: 400; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">REQ-381</th>
+<td><div style="font-weight: 500">1k1k glove</div><div style="font-size: 12px; color: #5F6672">Collection · 12/10 batch</div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 4px"><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Due today</span><span style="background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 2px 7px; font-size: 12px">In progress</span></div></td>
+<td>Tayvin N.</td>
+<td style="color: #8A909A">—</td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">REQ-380</th>
+<td><div style="font-weight: 500">1k1k teleop</div><div style="font-size: 12px; color: #5F6672">Collection · 12/10 batch</div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 4px"><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Due today</span><span style="background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 2px 7px; font-size: 12px">In progress</span></div></td>
+<td>Operator W</td>
+<td style="color: #8A909A">—</td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">[REQ-382]</th>
+<td><div style="font-weight: 500">[e.g. Drawer opening, teleop]</div><div style="font-size: 12px; color: #5F6672">[Twin Factory] · Production</div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 4px"><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">At risk · due Fri</span><span style="background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 2px 7px; font-size: 12px">Not started</span></div></td>
+<td>Tayvin N.</td>
+<td style="color: #3F4652">[e.g. Waiting on SOP]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="overdue" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #F3B8B2; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Overdue</h2>
+<span style="background: #FEE4E2; color: #B42318; border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 600">3</span>
+<span style="font-size: 12px; color: #5F6672">Most late first · top 3</span>
+<a href="#" style="margin-left: auto; font-size: 13px">View all</a>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #ECECEA">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">REQ-367</span><span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #B42318">2d late</span></div>
+<div style="font-size: 14px; font-weight: 500">Cable insertion, gripper</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #5F6672"><span style="background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 2px 7px">Not started</span><span>Tayvin N.</span><span>·</span><span>[e.g. Needs SOP video]</span></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #ECECEA">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">REQ-369</span><span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #B42318">1d late</span></div>
+<div style="font-size: 14px; font-weight: 500">Kitting with Eno mobile</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #5F6672"><span style="background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 2px 7px">Not started</span><span>Tayvin N.</span><span>·</span><span>[e.g. Robot unavailable]</span></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #ECECEA">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F4652">REQ-370</span><span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #B42318">1d late</span></div>
+<div style="font-size: 14px; font-weight: 500">Box forming, gripper teleop</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #5F6672"><span style="background: #E5EDF8; color: #1F4583; border-radius: 6px; padding: 2px 7px">In progress 3d</span><span>Tayvin N.</span><span>·</span><span>[e.g. Awaiting QA]</span></div>
+</li>
+</ul>
+</section>
+</div>
+
+<section style="background: #FAFAF9; border: 1px solid #ECECEA; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #3F4652">Operator load</h2>
+<span style="font-size: 12px; color: #6B717B">Top 3 by load · line marks capacity [e.g. 3]</span>
+<span style="font-size: 12px; color: #B42318">· 83% of open work sits with Tayvin</span>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<div style="display: flex; gap: 2px; background: #EFEFEC; border-radius: 8px; padding: 2px"><button type="button" style="font: inherit; font-size: 11px; height: 24px; padding: 0 8px; border-radius: 6px; border: none; background: #FFFFFF; color: #17191C; cursor: pointer">All</button><button type="button" style="font: inherit; font-size: 11px; height: 24px; padding: 0 8px; border-radius: 6px; border: none; background: transparent; color: #6B717B; cursor: pointer">In progress</button><button type="button" style="font: inherit; font-size: 11px; height: 24px; padding: 0 8px; border-radius: 6px; border: none; background: transparent; color: #6B717B; cursor: pointer">Queued</button><button type="button" style="font: inherit; font-size: 11px; height: 24px; padding: 0 8px; border-radius: 6px; border: none; background: transparent; color: #6B717B; cursor: pointer">Delivered</button></div>
+<a href="#" style="font-size: 13px">View all</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: #3F4652">Tayvin Nguyen</span><span style="color: #B42318; font-weight: 500">5 / 3</span></div>
+<div style="position: relative; height: 6px; background: #F1F1EF; border-radius: 3px"><div style="display: flex; height: 100%; border-radius: 3px; overflow: hidden; opacity: 0.85"><div style="width: 50.00%; height: 100%; background: #B42318"></div><div style="width: 16.67%; height: 100%; background: #2F5DA8"></div><div style="width: 16.67%; height: 100%; background: #E0A43A"></div></div><div style="position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #8A909A"></div></div>
+<span style="font-size: 11px; color: #6B717B">3 overdue · 1 in progress · 1 queued</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: #3F4652">Operator W</span><span style="color: #5F6672; font-weight: 500">1 / 3</span></div>
+<div style="position: relative; height: 6px; background: #F1F1EF; border-radius: 3px"><div style="display: flex; height: 100%; border-radius: 3px; overflow: hidden; opacity: 0.85"><div style="width: 16.67%; height: 100%; background: #2F5DA8"></div></div><div style="position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #8A909A"></div></div>
+<span style="font-size: 11px; color: #6B717B">1 in progress</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: #3F4652">Operator C</span><span style="color: #5F6672; font-weight: 500">0 / 3</span></div>
+<div style="position: relative; height: 6px; background: #F1F1EF; border-radius: 3px"><div style="display: flex; height: 100%; border-radius: 3px; overflow: hidden; opacity: 0.85"></div><div style="position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #8A909A"></div></div>
+<span style="font-size: 11px; color: #6B717B">No open requests</span>
+</div>
+</div>
+</section>
+
+
+<section id="backlog" style="background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px; margin-right: auto">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Task backlog</h2>
+<span style="font-size: 12px; color: #5F6672">Accepted work not yet started, oldest first</span>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" style="font: inherit; font-size: 13px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #17191C; background: #17191C; color: #FFFFFF; cursor: pointer">All [9]</button>
+<button type="button" style="font: inherit; font-size: 13px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DAD6; background: #FFFFFF; color: #17191C; cursor: pointer">Ready [4]</button>
+<button type="button" style="font: inherit; font-size: 13px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DAD6; background: #FFFFFF; color: #17191C; cursor: pointer">Needs info [3]</button>
+<button type="button" style="font: inherit; font-size: 13px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9DAD6; background: #FFFFFF; color: #17191C; cursor: pointer">Unassigned [2]</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
+<div style="background: #FAFAF9; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5F6672">In backlog</span><span style="font-size: 20px; font-weight: 600">[9]</span></div>
+<div style="background: #FAFAF9; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5F6672">Est. effort</span><span style="font-size: 20px; font-weight: 600">[14 operator-days]</span></div>
+<div style="background: #FAFAF9; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5F6672">Oldest item</span><span style="font-size: 20px; font-weight: 600; color: #93370D">[12 days]</span></div>
+<div style="background: #FAFAF9; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5F6672">Backlog trend, 14d</span><span style="font-size: 20px; font-weight: 600">[▲ 3]</span></div>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 900px">
+<thead><tr>
+<th scope="col" style="width: 25%">Task</th>
+<th scope="col" style="width: 17%">Project · type</th>
+<th scope="col" style="width: 9%">Priority</th>
+<th scope="col" style="width: 10%">Est. effort</th>
+<th scope="col" style="width: 8%">Age</th>
+<th scope="col" style="width: 10%">Target date</th>
+<th scope="col" style="width: 10%">Owner</th>
+<th scope="col" style="width: 11%">Readiness</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="font-weight: 400"><div style="font-weight: 500">[e.g. Drawer opening, teleop]</div><div style="font-size: 12px; color: #5F6672; font-family: 'JetBrains Mono', monospace">[REQ-386]</div></th>
+<td>[Twin Factory] · Production</td>
+<td><span style="background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 2px 7px; font-size: 12px">P1</span></td>
+<td>[3 days]</td>
+<td style="color: #93370D; font-weight: 500">[12d]</td>
+<td>[Dec 22]</td>
+<td>[Tayvin N.]</td>
+<td><span style="background: #E3F4EA; color: #1E6B3E; border-radius: 6px; padding: 2px 7px; font-size: 12px">Ready</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400"><div style="font-weight: 500">[e.g. Bin picking, mixed SKUs]</div><div style="font-size: 12px; color: #5F6672; font-family: 'JetBrains Mono', monospace">[REQ-387]</div></th>
+<td>[Customer B] · Feasibility</td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">P2</span></td>
+<td>[1 day]</td>
+<td style="color: #93370D; font-weight: 500">[9d]</td>
+<td>[Dec 19]</td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Unassigned</span></td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Needs SOP</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400"><div style="font-weight: 500">[e.g. Cloth folding, bimanual]</div><div style="font-size: 12px; color: #5F6672; font-family: 'JetBrains Mono', monospace">[REQ-388]</div></th>
+<td>[Customer C] · Production</td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">P2</span></td>
+<td>[4 days]</td>
+<td>[5d]</td>
+<td>[Jan 8]</td>
+<td>[Operator W]</td>
+<td><span style="background: #EEF0F3; color: #3F4652; border-radius: 6px; padding: 2px 7px; font-size: 12px">Needs hardware</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400"><div style="font-weight: 500">[e.g. Shelf restock, Eno mobile]</div><div style="font-size: 12px; color: #5F6672; font-family: 'JetBrains Mono', monospace">[REQ-389]</div></th>
+<td>[Twin Factory] · Feasibility</td>
+<td><span style="background: #EEF0F3; color: #3F4652; border-radius: 6px; padding: 2px 7px; font-size: 12px">P3</span></td>
+<td>[1 day]</td>
+<td>[3d]</td>
+<td>[Jan 12]</td>
+<td>[Operator C]</td>
+<td><span style="background: #E3F4EA; color: #1E6B3E; border-radius: 6px; padding: 2px 7px; font-size: 12px">Ready</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400"><div style="font-weight: 500">[e.g. Glove calibration set]</div><div style="font-size: 12px; color: #5F6672; font-family: 'JetBrains Mono', monospace">[REQ-390]</div></th>
+<td>[1k1k] · Production</td>
+<td><span style="background: #EEF0F3; color: #3F4652; border-radius: 6px; padding: 2px 7px; font-size: 12px">P3</span></td>
+<td>[2 days]</td>
+<td>[1d]</td>
+<td>[Jan 15]</td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Unassigned</span></td>
+<td><span style="background: #FEF0C7; color: #93370D; border-radius: 6px; padding: 2px 7px; font-size: 12px">Needs info</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 4px 0 8px; font-size: 13px">
+<span style="color: #5F6672">Showing 5 of [9]</span>
+<a href="#">View full backlog</a>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600; margin-right: auto">Requests per day</h2>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5F6672">From<input type="date" value="2026-12-03" style="font: inherit; font-size: 12px; height: 30px; border: 1px solid #D9DAD6; border-radius: 6px; padding: 0 6px"></label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5F6672">To<input type="date" value="2026-12-16" style="font: inherit; font-size: 12px; height: 30px; border: 1px solid #D9DAD6; border-radius: 6px; padding: 0 6px"></label>
+<div style="display: flex; gap: 2px; background: #F1F1EF; border-radius: 8px; padding: 2px"><button type="button" style="font: inherit; font-size: 12px; height: 28px; padding: 0 10px; border-radius: 6px; border: none; background: transparent; color: #5F6672; font-weight: 400; cursor: pointer">Hourly</button><button type="button" style="font: inherit; font-size: 12px; height: 28px; padding: 0 10px; border-radius: 6px; border: none; background: #FFFFFF; color: #17191C; font-weight: 500; cursor: pointer">Daily</button><button type="button" style="font: inherit; font-size: 12px; height: 28px; padding: 0 10px; border-radius: 6px; border: none; background: transparent; color: #5F6672; font-weight: 400; cursor: pointer">Weekly</button><button type="button" style="font: inherit; font-size: 12px; height: 28px; padding: 0 10px; border-radius: 6px; border: none; background: transparent; color: #5F6672; font-weight: 400; cursor: pointer">Monthly</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 12px; color: #5F6672">
+<span style="font-weight: 500; color: #17191C">Filed (left bar) · 12 total, mix for the period:</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #2F5DA8"></span>Data collection <span style="color: #17191C; font-weight: 500">4 · 33%</span></span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #6E56CF"></span>Evaluation <span style="color: #17191C; font-weight: 500">1 · 8%</span></span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #4FB59A"></span>Data annotation <span style="color: #17191C; font-weight: 500">3 · 25%</span></span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #E07A2E"></span>Software testing <span style="color: #17191C; font-weight: 500">1 · 8%</span></span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #F2C14E"></span>Demo <span style="color: #17191C; font-weight: 500">1 · 8%</span></span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #AEB6C0"></span>Maintenance <span style="color: #17191C; font-weight: 500">2 · 17%</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 12px; color: #5F6672">
+<span style="font-weight: 500; color: #17191C">Closed (right bar):</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #3F4652"></span>[e.g. 7] total</span>
+<span>· Labels above bars read filed / closed · hover a day for its breakdown</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; color: #5F6672">Requests per day</span>
+<div style="display: flex; padding-top: 18px">
+<div style="position: relative; width: 28px; height: 160px; flex: none"><span style="position: absolute; right: 6px; bottom: calc(0.0% - 7px); font-size: 11px; color: #5F6672">0</span><span style="position: absolute; right: 6px; bottom: calc(25.0% - 7px); font-size: 11px; color: #5F6672">1</span><span style="position: absolute; right: 6px; bottom: calc(50.0% - 7px); font-size: 11px; color: #5F6672">2</span><span style="position: absolute; right: 6px; bottom: calc(75.0% - 7px); font-size: 11px; color: #5F6672">3</span><span style="position: absolute; right: 6px; bottom: calc(100.0% - 7px); font-size: 11px; color: #5F6672">4</span></div>
+<div style="position: relative; flex: 1; min-width: 0; height: 160px; border-bottom: 1px solid #D9DAD6">
+<div style="position: absolute; left: 0; right: 0; bottom: 25.0%; border-top: 1px dashed #ECECEA"></div><div style="position: absolute; left: 0; right: 0; bottom: 50.0%; border-top: 1px dashed #ECECEA"></div><div style="position: absolute; left: 0; right: 0; bottom: 75.0%; border-top: 1px dashed #ECECEA"></div><div style="position: absolute; left: 0; right: 0; bottom: 100.0%; border-top: 1px dashed #ECECEA"></div>
+<div style="position: absolute; inset: 0; display: flex"><div title="12/3: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/4: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/5: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/6: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/7: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/8: filed 0 · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/9: filed 1 (Data collection 1) · closed 1 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(25.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">1 / 1</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #2F5DA8; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 25.0%; background: #3F4652; border-radius: 2px"></div></div></div><div title="12/10: filed 1 (Data collection 1) · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(25.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">1 / 0</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #2F5DA8; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/11: filed 1 (Evaluation 1) · closed 1 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(25.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">1 / 1</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #6E56CF; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 25.0%; background: #3F4652; border-radius: 2px"></div></div></div><div title="12/12: filed 1 (Data collection 1) · closed 1 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(25.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">1 / 1</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #2F5DA8; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 25.0%; background: #3F4652; border-radius: 2px"></div></div></div><div title="12/13: filed 3 (Data collection 1, Data annotation 1, Software testing 1) · closed 0 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(75.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">3 / 0</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #E07A2E; border-radius: 2px"></div><div style="height: 25.0%; background: #4FB59A; border-radius: 2px"></div><div style="height: 25.0%; background: #2F5DA8; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"></div></div><div title="12/14: filed 3 (Data annotation 1, Demo 1, Maintenance 1) · closed 2 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(75.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">3 / 2</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #AEB6C0; border-radius: 2px"></div><div style="height: 25.0%; background: #F2C14E; border-radius: 2px"></div><div style="height: 25.0%; background: #4FB59A; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 50.0%; background: #3F4652; border-radius: 2px"></div></div></div><div title="12/15: filed 0 · closed 1 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(25.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">0 / 1</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 25.0%; background: #3F4652; border-radius: 2px"></div></div></div><div title="12/16: filed 2 (Data annotation 1, Maintenance 1) · closed 1 [e.g.]" style="position: relative; flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 100%; padding: 0 5px"><span style="position: absolute; left: 0; right: 0; bottom: calc(50.0% + 4px); text-align: center; font-size: 11px; color: #3F4652; white-space: nowrap">2 / 1</span><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="height: 25.0%; background: #AEB6C0; border-radius: 2px"></div><div style="height: 25.0%; background: #4FB59A; border-radius: 2px"></div></div><div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end"><div style="height: 25.0%; background: #3F4652; border-radius: 2px"></div></div></div></div>
+</div>
+</div>
+<div style="display: flex; font-size: 11px; color: #5F6672; padding-left: 28px"><span style="flex: 1; text-align: center">12/3</span><span style="flex: 1; text-align: center">12/4</span><span style="flex: 1; text-align: center">12/5</span><span style="flex: 1; text-align: center">12/6</span><span style="flex: 1; text-align: center">12/7</span><span style="flex: 1; text-align: center">12/8</span><span style="flex: 1; text-align: center">12/9</span><span style="flex: 1; text-align: center">12/10</span><span style="flex: 1; text-align: center">12/11</span><span style="flex: 1; text-align: center">12/12</span><span style="flex: 1; text-align: center">12/13</span><span style="flex: 1; text-align: center">12/14</span><span style="flex: 1; text-align: center">12/15</span><span style="flex: 1; text-align: center">12/16</span></div>
+</div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #ECECEA; padding-bottom: 8px"><span style="color: #5F6672">Median time to triage</span><span style="font-weight: 500">[e.g. 4h]</span></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #ECECEA; padding-bottom: 8px"><span style="color: #5F6672">Median time to start</span><span style="font-weight: 500">[e.g. 1.8d]</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #5F6672">Median time to deliver</span><span style="font-weight: 500">[e.g. 5.2d]</span></div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
